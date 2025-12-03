@@ -207,6 +207,105 @@ body {
     );
 }
 
+/* Marcapáginas (ribbon bookmark) */
+.bookmark-ribbon {
+    position: absolute;
+    top: -20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: calc(100% + 40px);
+    z-index: 10;
+    filter: drop-shadow(3px 5px 8px rgba(0, 0, 0, 0.4));
+}
+
+.bookmark-ribbon-inner {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to right, 
+        #9d7555 0%,
+        #b8936d 15%,
+        #d4b896 30%,
+        #c9a882 50%,
+        #d4b896 70%,
+        #b8936d 85%,
+        #9d7555 100%
+    );
+    position: relative;
+    box-shadow: 
+        inset -3px 0 6px rgba(0, 0, 0, 0.25),
+        inset 3px 0 6px rgba(255, 255, 255, 0.2),
+        4px 0 10px rgba(0, 0, 0, 0.3);
+    clip-path: polygon(
+        2% 0%, 
+        98% 0%, 
+        100% 5%, 
+        97% 10%, 
+        99% 15%, 
+        96% 20%, 
+        98% 25%, 
+        95% 30%, 
+        97% 35%, 
+        96% 40%, 
+        98% 45%, 
+        95% 50%, 
+        97% 55%, 
+        96% 60%, 
+        98% 65%, 
+        95% 70%, 
+        97% 75%, 
+        96% 80%, 
+        98% 85%, 
+        96% 90%, 
+        98% 95%, 
+        50% 100%, 
+        2% 95%, 
+        4% 90%, 
+        2% 85%, 
+        5% 80%, 
+        3% 75%, 
+        4% 70%, 
+        3% 65%, 
+        5% 60%, 
+        4% 55%, 
+        3% 50%, 
+        5% 45%, 
+        3% 40%, 
+        4% 35%, 
+        3% 30%, 
+        5% 25%, 
+        2% 20%, 
+        4% 15%, 
+        3% 10%, 
+        0% 5%
+    );
+}
+
+/* Punta en V del marcapáginas */
+.bookmark-ribbon-inner::after {
+    display: none;
+}
+
+/* Brillo realista en el marcapáginas - simula pliegues de tela */
+.bookmark-ribbon-inner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 6px;
+    width: 10px;
+    height: 100%;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.3) 0px,
+        rgba(255, 255, 255, 0.15) 20px,
+        rgba(255, 255, 255, 0.05) 40px,
+        rgba(255, 255, 255, 0.15) 60px,
+        rgba(255, 255, 255, 0.3) 80px
+    );
+    border-radius: 2px;
+    filter: blur(1px);
+}
+
 /* Contenido del libro (páginas abiertas) */
 .book-content {
     flex: 1;
@@ -362,10 +461,11 @@ body {
     transform-origin: center center;
 }
 
-/* Efecto de página curvada */
+/* Efecto de página curvada - página izquierda con esquinas superiores ovaladas */
 .page-left {
     padding-right: 4rem;
     border-right: none;
+    border-radius: 25px 0 0 0;
 }
 
 .page-left::after {
@@ -384,9 +484,11 @@ body {
     transition: opacity 0.3s;
 }
 
+/* Página derecha con esquinas superiores ovaladas */
 .page-right {
     padding-left: 4rem;
     border-left: none;
+    border-radius: 0 25px 0 0;
 }
 
 .page-right::before {
@@ -502,89 +604,210 @@ body {
     display: inline;
 }
 
-/* Palabras con anotaciones */
+/* Palabras con anotaciones - estilo Wikipedia */
 .annotated {
-    color: var(--accent-color);
-    font-weight: 600;
+    color: inherit;
     cursor: pointer;
     position: relative;
-    padding: 2px 4px;
-    border-radius: 2px;
+    padding: 0;
+    border-radius: 0;
     transition: all 0.2s;
     border-bottom: 1px dotted var(--secondary-color);
+    font-weight: inherit;
 }
 
 .annotated:hover {
-    background: var(--highlight-color);
-    color: var(--primary-color);
-    border-bottom-style: solid;
+    color: var(--secondary-color);
+    border-bottom-color: var(--accent-color);
+    background-color: rgba(139, 105, 20, 0.05);
 }
 
 .annotated::after {
-    content: '※';
-    font-size: 0.7rem;
-    vertical-align: super;
-    margin-left: 2px;
-    opacity: 0.6;
+    display: none;
 }
 
-/* Tooltip */
+/* Tooltip - preview rápido al pasar ratón */
 .tooltip {
     position: fixed;
     background: var(--tooltip-bg);
-    background-image: 
-        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(244, 234, 213, 0.03) 2px, rgba(244, 234, 213, 0.03) 4px);
-    color: var(--page-color);
-    padding: 1.2rem;
-    border-radius: 4px;
-    box-shadow: 
-        0 8px 20px rgba(0, 0, 0, 0.5),
-        0 0 0 1px var(--border-color);
-    max-width: 420px;
+    color: white;
+    padding: 0.6rem 0.9rem;
+    border-radius: 6px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    max-width: 280px;
     z-index: 1000;
     pointer-events: none;
     opacity: 0;
-    transform: translateY(10px);
-    transition: opacity 0.3s, transform 0.3s;
-    border: 2px solid var(--secondary-color);
+    transform: translateY(5px);
+    transition: opacity 0.2s, transform 0.2s;
+    font-size: 0.85rem;
 }
 
 .tooltip.show {
-    opacity: 1;
+    opacity: 0.95;
     transform: translateY(0);
-    pointer-events: auto;
 }
 
 .tooltip-title {
-    color: var(--accent-color);
-    margin-bottom: 0.7rem;
-    font-size: 1.15rem;
+    color: #f5e6d3;
+    margin-bottom: 0.3rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    border-bottom: 2px solid var(--secondary-color);
-    padding-bottom: 0.5rem;
-    letter-spacing: 0.3px;
+    font-family: 'Cinzel', serif;
 }
 
 .tooltip-text {
-    margin-bottom: 1rem;
-    line-height: 1.7;
-    font-size: 0.95rem;
-    color: rgba(244, 234, 213, 0.95);
+    line-height: 1.4;
+    font-size: 0.8rem;
+    color: #e8dcc4;
 }
 
 .tooltip-references {
-    font-size: 0.85rem;
-    font-style: italic;
-    color: rgba(244, 234, 213, 0.7);
-    border-top: 1px solid rgba(139, 105, 20, 0.3);
-    padding-top: 0.7rem;
+    display: none;
 }
 
-.tooltip-references strong {
-    color: var(--accent-color);
-    display: block;
-    margin-bottom: 0.4rem;
-    font-style: normal;
+/* Panel de comentarios estilo Wikipedia */
+.comments-panel {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.comments-panel.active {
+    display: flex;
+}
+
+.comments-panel-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(3px);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.comments-panel-content {
+    position: relative;
+    background: var(--page-color);
+    border-radius: 12px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    animation: slideUp 0.3s ease;
+    border: 2px solid var(--border-color);
+    z-index: 1;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.comments-panel-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 32px;
+    color: var(--light-text);
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.2s ease;
+    line-height: 1;
+    z-index: 2;
+}
+
+.comments-panel-close:hover {
+    background: rgba(0, 0, 0, 0.1);
+    color: var(--primary-color);
+    transform: rotate(90deg);
+}
+
+.comments-panel-title {
+    font-family: 'Cinzel', serif;
+    font-size: 1.5rem;
+    color: var(--primary-color);
+    padding: 25px 30px 15px;
+    margin: 0;
+    border-bottom: 2px solid var(--border-color);
+    background: linear-gradient(to bottom, var(--page-color), rgba(212, 197, 169, 0.1));
+    border-radius: 12px 12px 0 0;
+}
+
+.comments-panel-body {
+    padding: 25px 30px 30px;
+}
+
+.comments-section,
+.references-section {
+    margin-bottom: 25px;
+}
+
+.comments-section h4,
+.references-section h4 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.1rem;
+    color: var(--secondary-color);
+    margin-bottom: 12px;
+    border-left: 4px solid var(--secondary-color);
+    padding-left: 12px;
+}
+
+.comments-section p {
+    font-size: 1rem;
+    line-height: 1.8;
+    color: var(--text-color);
+    text-align: justify;
+}
+
+.references-section ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.references-section li {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text-color);
+    padding: 8px 12px;
+    margin-bottom: 6px;
+    background: rgba(139, 105, 20, 0.05);
+    border-left: 3px solid var(--accent-color);
+    border-radius: 4px;
+}
+
+.references-section li:before {
+    content: '📖';
+    margin-right: 8px;
 }
 
 /* Footer */

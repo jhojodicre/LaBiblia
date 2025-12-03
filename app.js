@@ -8,6 +8,13 @@ const pageRightContent = document.getElementById('page-right-content');
 const prevPageButton = document.getElementById('prev-page');
 const nextPageButton = document.getElementById('next-page');
 const tooltip = document.getElementById('tooltip');
+const commentsPanel = document.getElementById('comments-panel');
+const panelOverlay = document.getElementById('panel-overlay');
+const panelClose = document.getElementById('panel-close');
+const panelTitle = document.getElementById('panel-title');
+const panelExplanation = document.getElementById('panel-explanation');
+const panelReferences = document.getElementById('panel-references');
+const panelReferencesSection = document.getElementById('panel-references-section');
 
 // Inicializar la aplicación
 document.addEventListener('DOMContentLoaded', () => {
@@ -49,6 +56,17 @@ function setupEventListeners() {
     document.addEventListener('click', (e) => {
         if (!e.target.classList.contains('annotated')) {
             hideTooltip();
+        }
+    });
+
+    // Event listeners para el panel de comentarios
+    panelClose.addEventListener('click', closeCommentsPanel);
+    panelOverlay.addEventListener('click', closeCommentsPanel);
+    
+    // Cerrar panel con tecla Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            closeCommentsPanel();
         }
     });
 }
@@ -186,22 +204,20 @@ function setupAnnotationListeners() {
     const annotatedWords = document.querySelectorAll('.annotated');
     
     annotatedWords.forEach(word => {
+        // Click para abrir panel de comentarios (estilo Wikipedia)
         word.addEventListener('click', (e) => {
             e.stopPropagation();
-            showTooltip(e.target, e.target.dataset.annotation);
+            openCommentsPanel(e.target.dataset.annotation);
+            hideTooltip();
         });
 
+        // Hover para mostrar tooltip de preview
         word.addEventListener('mouseenter', (e) => {
             showTooltip(e.target, e.target.dataset.annotation);
         });
 
         word.addEventListener('mouseleave', () => {
-            // Pequeño delay para permitir mover el mouse al tooltip
-            setTimeout(() => {
-                if (!tooltip.matches(':hover')) {
-                    hideTooltip();
-                }
-            }, 100);
+            hideTooltip();
         });
     });
 }
@@ -261,6 +277,39 @@ function positionTooltip(element) {
 // Ocultar tooltip
 function hideTooltip() {
     tooltip.classList.remove('show');
+}
+
+// Abrir panel de comentarios (estilo Wikipedia)
+function openCommentsPanel(annotationData) {
+    try {
+        const data = JSON.parse(annotationData.replace(/&quot;/g, '"'));
+        
+        // Actualizar contenido del panel
+        panelTitle.textContent = data.title;
+        panelExplanation.textContent = data.explanation;
+        
+        // Actualizar referencias
+        if (data.references && data.references.length > 0) {
+            panelReferences.innerHTML = data.references
+                .map(ref => `<li>${ref}</li>`)
+                .join('');
+            panelReferencesSection.style.display = 'block';
+        } else {
+            panelReferencesSection.style.display = 'none';
+        }
+        
+        // Mostrar panel
+        commentsPanel.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    } catch (error) {
+        console.error('Error al abrir panel de comentarios:', error);
+    }
+}
+
+// Cerrar panel de comentarios
+function closeCommentsPanel() {
+    commentsPanel.classList.remove('active');
+    document.body.style.overflow = '';
 }
 
 // Mantener tooltip visible al pasar el mouse sobre él

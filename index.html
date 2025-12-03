@@ -18,6 +18,11 @@
             
             <!-- Contenido del libro abierto -->
             <div class="book-content">
+                <!-- Marcapáginas (ribbon bookmark) -->
+                <div class="bookmark-ribbon">
+                    <div class="bookmark-ribbon-inner"></div>
+                </div>
+                
                 <div class="container">
                 <!-- Libro abierto con dos páginas -->
                 <div class="book-open">
@@ -54,6 +59,25 @@
                         <h4 class="tooltip-title"></h4>
                         <p class="tooltip-text"></p>
                         <div class="tooltip-references"></div>
+                    </div>
+                </div>
+
+                <!-- Panel de comentarios estilo Wikipedia -->
+                <div class="comments-panel" id="comments-panel">
+                    <div class="comments-panel-overlay" id="panel-overlay"></div>
+                    <div class="comments-panel-content">
+                        <button class="comments-panel-close" id="panel-close">×</button>
+                        <h3 class="comments-panel-title" id="panel-title"></h3>
+                        <div class="comments-panel-body">
+                            <div class="comments-section">
+                                <h4>Comentario Exegético</h4>
+                                <p id="panel-explanation"></p>
+                            </div>
+                            <div class="references-section" id="panel-references-section">
+                                <h4>Referencias Bíblicas</h4>
+                                <ul id="panel-references"></ul>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
