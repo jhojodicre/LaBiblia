@@ -1,0 +1,965 @@
+/* Variables globales */
+:root {
+    --primary-color: #5d4037;
+    --secondary-color: #8b6914;
+    --accent-color: #a67c52;
+    --background-color: #e8dcc4;
+    --page-color: #f5f0e1;
+    --page-shadow: rgba(0, 0, 0, 0.15);
+    --text-color: #3d2817;
+    --light-text: #6d5744;
+    --border-color: #d4c5a9;
+    --highlight-color: #fffbf0;
+    --tooltip-bg: #6d5744;
+    --verse-padding: 0.5rem;
+}
+
+/* Reset y estilos base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Crimson Text', 'Garamond', 'Georgia', serif;
+    background: 
+        radial-gradient(ellipse at center, rgba(101, 67, 33, 0.15), transparent 70%),
+        linear-gradient(135deg, #3d2817 0%, #4a3728 50%, #5d4037 100%);
+    color: var(--text-color);
+    line-height: 1.9;
+    min-height: 100vh;
+    padding: 20px;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* Wrapper principal del libro */
+.book-wrapper {
+    width: 100%;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* Contenedor del libro abierto */
+.book-container {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+    filter: drop-shadow(0 20px 60px rgba(0, 0, 0, 0.6));
+    margin: 0 auto;
+}
+
+/* Pilas de hojas a los costados */
+.book-stack {
+    width: 40px;
+    background: var(--page-color);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.book-stack-left {
+    border-radius: 8px 0 0 8px;
+    background: linear-gradient(to right,
+        #d4c5a9 0%,
+        #e8dcc4 20%,
+        #f5f0e1 40%,
+        #f5f0e1 100%
+    );
+    box-shadow: 
+        inset -5px 0 15px rgba(0, 0, 0, 0.1),
+        inset 0 5px 10px rgba(139, 105, 20, 0.1),
+        inset 0 -5px 10px rgba(139, 105, 20, 0.1);
+}
+
+.book-stack-left::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 5px;
+    right: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(139, 105, 20, 0.15) 0px,
+        rgba(139, 105, 20, 0.15) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+.book-stack-right {
+    border-radius: 0 8px 8px 0;
+    background: linear-gradient(to left,
+        #d4c5a9 0%,
+        #e8dcc4 20%,
+        #f5f0e1 40%,
+        #f5f0e1 100%
+    );
+    box-shadow: 
+        inset 5px 0 15px rgba(0, 0, 0, 0.1),
+        inset 0 5px 10px rgba(139, 105, 20, 0.1),
+        inset 0 -5px 10px rgba(139, 105, 20, 0.1);
+}
+
+.book-stack-right::before {
+    content: '';
+    position: absolute;
+    top: 8px;
+    bottom: 8px;
+    left: 0;
+    right: 5px;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(139, 105, 20, 0.15) 0px,
+        rgba(139, 105, 20, 0.15) 1px,
+        transparent 1px,
+        transparent 4px
+    );
+}
+
+/* Contenido del libro (páginas abiertas) */
+.book-content {
+    flex: 1;
+    max-width: 1400px;
+    background: var(--page-color);
+    position: relative;
+    box-shadow: 
+        inset 0 0 30px rgba(139, 105, 20, 0.1);
+}
+
+.container {
+    max-width: 100%;
+    margin: 0;
+    position: relative;
+    padding: 2rem;
+}
+
+/* Navigation */
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.6), rgba(245, 240, 225, 0.8));
+    backdrop-filter: blur(10px);
+    padding: 1.2rem 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.08),
+        0 1px 3px rgba(0, 0, 0, 0.04);
+    border-radius: 12px;
+    border: 1px solid rgba(212, 197, 169, 0.3);
+    position: sticky;
+    top: 20px;
+    z-index: 100;
+    transition: all 0.3s ease;
+}
+
+.navigation:hover {
+    box-shadow: 
+        0 6px 30px rgba(0, 0, 0, 0.15),
+        0 2px 5px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Book Info Section */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.book-info {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.book-icon {
+    font-size: 2.5rem;
+    filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.1));
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-5px); }
+}
+
+.book-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.book-select {
+    font-family: 'Cinzel', 'Georgia', serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    outline: none;
+    transition: color 0.3s;
+}
+
+.book-select:hover {
+    color: var(--accent-color);
+}
+
+.book-subtitle {
+    font-size: 0.8rem;
+    color: var(--light-text);
+    font-style: italic;
+}
+
+/* Chapter Navigation */
+.chapter-navigation {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.chapter-display {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.2rem;
+    min-width: 100px;
+}
+
+.chapter-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--light-text);
+    font-weight: 600;
+}
+
+.chapter-number {
+    font-family: 'Cinzel', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--secondary-color);
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Cinzel', serif;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 4px 12px rgba(139, 105, 20, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    position: relative;
+    overflow: hidden;
+}
+
+.nav-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s;
+}
+
+.nav-btn:hover::before {
+    left: 100%;
+}
+
+.nav-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 
+        0 6px 20px rgba(139, 105, 20, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+.nav-btn:active {
+    transform: translateY(0px);
+}
+
+.nav-btn:disabled {
+    background: linear-gradient(135deg, #9e9e9e, #757575);
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+.nav-btn:disabled:hover {
+    transform: none;
+    box-shadow: 0 4px 12px rgba(139, 105, 20, 0.2);
+}
+
+.btn-icon {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.btn-text {
+    font-size: 0.9rem;
+}
+
+.book-selector label {
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 0.95rem;
+}
+
+#book-select {
+    padding: 0.5rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    font-size: 0.95rem;
+    background: rgba(255, 255, 255, 0.7);
+    color: var(--text-color);
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+#book-select:hover {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: var(--secondary-color);
+}   align-items: center;
+    background: white;
+    padding: 1.5rem;
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.book-selector {
+.nav-btn {
+    padding: 0.5rem 1.2rem;
+    background: linear-gradient(135deg, var(--secondary-color), var(--accent-color));
+    color: var(--page-color);
+    border: 1px solid var(--border-color);
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    font-family: inherit;
+}
+
+.nav-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nav-btn:disabled {
+    background: #9e9e9e;
+    cursor: not-allowed;
+    opacity: 0.5;
+    transform: none;
+}
+
+#book-select:hover {
+    border-color: var(--secondary-color);
+}
+
+.chapter-navigation {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#chapter-info {
+    font-weight: bold;
+    color: var(--primary-color);
+    min-width: 100px;
+    text-align: center;
+}
+
+.nav-btn {
+    padding: 0.5rem 1rem;
+    background: var(--secondary-color);
+    color: white;
+    border: none;
+/* Bible Text Content */
+.content {
+    background: var(--page-color);
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 105, 20, 0.03) 2px, rgba(139, 105, 20, 0.03) 4px);
+    padding: 3rem 4rem 4rem;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.12),
+        0 2px 4px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    min-height: 600px;
+    border: 1px solid var(--border-color);
+    border-top: none;
+.chapter-title {
+    font-size: 2.2rem;
+    color: var(--primary-color);
+    margin-bottom: 2.5rem;
+    text-align: center;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.05);
+}   position: absolute;
+    top: 0;
+    left: 50px;
+    bottom: 0;
+.verse {
+    margin-bottom: 1.2rem;
+    padding: var(--verse-padding);
+    transition: all 0.2s;
+}
+
+.verse:hover {
+    background: rgba(255, 249, 230, 0.5);
+    border-radius: 3px;
+}   color: var(--text-color);
+}   cursor: not-allowed;
+}
+
+/* Bible Text Content */
+.content {
+    background: white;
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    min-height: 500px;
+}
+
+.bible-text {
+    font-size: 1.1rem;
+    line-height: 2;
+}
+/* Palabras con anotaciones */
+.annotated {
+    color: var(--accent-color);
+    font-weight: 600;
+    cursor: pointer;
+    position: relative;
+    padding: 2px 4px;
+    border-radius: 2px;
+    transition: all 0.2s;
+    border-bottom: 1px dotted var(--secondary-color);
+}
+
+.annotated:hover {
+    background: var(--highlight-color);
+    color: var(--primary-color);
+    border-bottom-style: solid;
+}
+
+.verse:hover {
+    background: var(--light-gray);
+    border-radius: 5px;
+}
+
+.verse-number {
+    display: inline-block;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-right: 0.5rem;
+/* Tooltip */
+.tooltip {
+    position: fixed;
+    background: var(--tooltip-bg);
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(244, 234, 213, 0.03) 2px, rgba(244, 234, 213, 0.03) 4px);
+    color: var(--page-color);
+    padding: 1.2rem;
+    border-radius: 4px;
+    box-shadow: 
+        0 8px 20px rgba(0, 0, 0, 0.5),
+        0 0 0 1px var(--border-color);
+    max-width: 420px;
+    z-index: 1000;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 0.3s, transform 0.3s;
+    border: 2px solid var(--secondary-color);
+}
+
+.tooltip.show {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+}
+
+.tooltip-title {
+    color: var(--accent-color);
+    margin-bottom: 0.7rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    border-bottom: 2px solid var(--secondary-color);
+    padding-bottom: 0.5rem;
+    letter-spacing: 0.3px;
+}
+
+.tooltip-text {
+    margin-bottom: 1rem;
+    line-height: 1.7;
+    font-size: 0.95rem;
+    color: rgba(244, 234, 213, 0.95);
+}
+
+.tooltip-references {
+    font-size: 0.85rem;
+    font-style: italic;
+    color: rgba(244, 234, 213, 0.7);
+    border-top: 1px solid rgba(139, 105, 20, 0.3);
+    padding-top: 0.7rem;
+}
+
+.tooltip-references strong {
+    color: var(--accent-color);
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: rgba(244, 234, 213, 0.6);
+    font-size: 0.85rem;
+    margin-top: 3rem;
+    font-style: italic;
+}tooltip.show {
+/* Responsive */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 10px;
+    }
+
+    .navigation {
+        flex-direction: column;
+        padding: 1rem;
+        gap: 1.5rem;
+    }
+
+    .nav-left {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .chapter-navigation {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .content {
+        padding: 2rem 1.5rem;
+    }
+
+/* Loading state */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-style: italic;
+}       line-height: 2;
+    }
+
+    .tooltip {
+        max-width: 90vw;
+    }
+}   font-style: italic;
+    color: #95a5a6;
+}
+
+.tooltip-references strong {
+    color: white;
+    display: block;
+    margin-bottom: 0.3rem;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    color: rgba(109, 87, 68, 0.5);
+    font-size: 0.85rem;
+    margin-top: 2rem;
+    font-style: italic;
+}
+
+/* Loading state */
+.loading {
+    text-align: center;
+    padding: 3rem;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    font-style: italic;
+}
+
+/* Animaciones */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.verse {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* Libro abierto con dos páginas */
+.book-open {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    margin-top: 2rem;
+    perspective: 2000px;
+    perspective-origin: center center;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+/* Línea divisoria central del libro */
+.book-spine-center {
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 8px;
+    transform: translateX(-50%);
+    background: linear-gradient(to right,
+        rgba(139, 105, 20, 0.3),
+        rgba(61, 40, 23, 0.4),
+        rgba(61, 40, 23, 0.5),
+        rgba(61, 40, 23, 0.4),
+        rgba(139, 105, 20, 0.3)
+    );
+    box-shadow: 
+        inset 2px 0 4px rgba(0, 0, 0, 0.4),
+        inset -2px 0 4px rgba(0, 0, 0, 0.4),
+        0 0 10px rgba(0, 0, 0, 0.3);
+    z-index: 10;
+    border-radius: 2px;
+}
+
+.book-spine-center::before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: rgba(0, 0, 0, 0.4);
+    transform: translateX(-50%);
+}
+
+.page-left,
+.page-right {
+    background: var(--page-color);
+    background-image: 
+        repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(139, 105, 20, 0.02) 2px, rgba(139, 105, 20, 0.02) 4px);
+    min-height: 700px;
+    padding: 3rem 3rem 4rem 3rem;
+    position: relative;
+    transition: all 0.6s cubic-bezier(0.4, 0.0, 0.2, 1);
+    transform-origin: center center;
+}
+
+/* Efecto de página curvada */
+.page-left {
+    padding-right: 4rem;
+    border-right: none;
+}
+
+.page-left::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(to left, 
+        rgba(139, 105, 20, 0.08), 
+        rgba(139, 105, 20, 0.04),
+        transparent
+    );
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.page-right {
+    padding-left: 4rem;
+    border-left: none;
+}
+
+.page-right::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 30px;
+    height: 100%;
+    background: linear-gradient(to right, 
+        rgba(139, 105, 20, 0.08),
+        rgba(139, 105, 20, 0.04),
+        transparent
+    );
+    pointer-events: none;
+}
+
+/* Líneas de margen en las páginas */
+.page-left .page-content::before,
+.page-right .page-content::before {
+    content: '';
+    position: absolute;
+    top: 20px;
+    bottom: 20px;
+    width: 2px;
+    background: linear-gradient(to bottom, 
+        transparent, 
+        rgba(139, 105, 20, 0.15) 10%, 
+        rgba(139, 105, 20, 0.15) 90%, 
+        transparent
+    );
+}
+
+.page-left .page-content::before {
+    left: 30px;
+}
+
+.page-right .page-content::before {
+    left: 30px;
+}
+
+.page-content {
+    position: relative;
+    font-size: 1.05rem;
+    line-height: 2;
+    color: var(--text-color);
+    text-align: justify;
+    hyphens: auto;
+    padding-bottom: 2rem;
+}
+
+/* Números de página */
+.page-number {
+    position: absolute;
+    bottom: 1.5rem;
+    font-size: 0.85rem;
+    color: var(--light-text);
+    font-family: 'Cinzel', serif;
+}
+
+.page-number-left {
+    left: 2.5rem;
+}
+
+.page-number-right {
+    right: 2.5rem;
+}
+
+/* Efecto hover en las páginas */
+.page-left:hover {
+    transform: rotateY(1deg) translateY(-5px);
+}
+
+.page-right:hover {
+    transform: rotateY(-1deg) translateY(-5px);
+}
+
+/* Animaciones de voltear páginas */
+@keyframes pageFlipLeft {
+    0% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+    }
+    50% {
+        transform: rotateY(-90deg) translateX(-100px);
+        opacity: 0.3;
+    }
+    100% {
+        transform: rotateY(-180deg) translateX(-200px);
+        opacity: 0;
+    }
+}
+
+@keyframes pageFlipRight {
+    0% {
+        transform: rotateY(0deg) translateX(0);
+        opacity: 1;
+    }
+    50% {
+        transform: rotateY(90deg) translateX(100px);
+        opacity: 0.3;
+    }
+    100% {
+        transform: rotateY(180deg) translateX(200px);
+        opacity: 0;
+    }
+}
+
+@keyframes pageEnterLeft {
+    0% {
+        transform: rotateY(180deg) translateX(200px);
+        opacity: 0;
+    }
+    50% {
+        transform: rotateY(90deg) translateX(100px);
+        opacity: 0.3;
+    }
+    100% {
+        transform: rotateY(2deg) translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes pageEnterRight {
+    0% {
+        transform: rotateY(-180deg) translateX(-200px);
+        opacity: 0;
+    }
+    50% {
+        transform: rotateY(-90deg) translateX(-100px);
+        opacity: 0.3;
+    }
+    100% {
+        transform: rotateY(-2deg) translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Clases para aplicar animaciones */
+.page-left.flipping {
+    animation: pageFlipLeft 0.8s ease-in-out forwards;
+    pointer-events: none;
+}
+
+.page-right.flipping {
+    animation: pageFlipRight 0.8s ease-in-out forwards;
+    pointer-events: none;
+}
+
+.page-left.entering {
+    animation: pageEnterLeft 0.8s ease-in-out forwards;
+}
+
+.page-right.entering {
+    animation: pageEnterRight 0.8s ease-in-out forwards;
+}
+
+/* Responsive para libro abierto */
+@media (max-width: 1024px) {
+    .book-wrapper {
+        padding: 10px;
+    }
+    
+    .book-stack {
+        width: 20px;
+    }
+    
+    .book-open {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    .book-spine-center {
+        display: none;
+    }
+    
+    .page-left,
+    .page-right {
+        padding: 2rem 1.5rem 3rem;
+        min-height: auto;
+    }
+    
+    .page-left::after,
+    .page-right::before {
+        display: none;
+    }
+    
+    .page-right {
+        border-top: 2px dashed rgba(139, 105, 20, 0.2);
+    }
+}
+
+/* Responsive para móviles */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .book-wrapper {
+        padding: 5px;
+    }
+    
+    .book-stack {
+        width: 15px;
+    }
+    
+    .book-container {
+        filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.4));
+    }
+
+/* Responsive duplicado - eliminar */
+@media (max-width: 768px) {
+    .book-open {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .page-left,
+    .page-right {
+        transform: none;
+        border: 1px solid var(--border-color);
+    }
+    
+    .page-left:hover,
+    .page-right:hover {
+        transform: translateY(-3px);
+    }
+    
+    .page-left::after,
+    .page-right::before {
+        display: none;
+    }
+
+    .bible-text {
+        font-size: 1rem;
+        line-height: 2;
+    }
+
+    .tooltip {
+        max-width: 90vw;
+    }
+
+    .book-icon {
+        font-size: 2rem;
+    }
+
+    .chapter-number {
+        font-size: 1.5rem;
+    }
+}

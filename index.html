@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Biblia - Estudio Interactivo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Libro abierto completo -->
+    <div class="book-wrapper">
+        <div class="book-container">
+            <!-- Páginas apiladas lado izquierdo -->
+            <div class="book-stack book-stack-left"></div>
+            
+            <!-- Contenido del libro abierto -->
+            <div class="book-content">
+                <div class="container">
+                <!-- Libro abierto con dos páginas -->
+                <div class="book-open">
+                    <!-- Flecha izquierda para página anterior -->
+                    <button class="page-arrow page-arrow-left" id="prev-page" title="Página anterior">
+                        <span>‹</span>
+                    </button>
+                    
+                    <!-- Flecha derecha para página siguiente -->
+                    <button class="page-arrow page-arrow-right" id="next-page" title="Página siguiente">
+                        <span>›</span>
+                    </button>
+                    
+                    <!-- Página izquierda -->
+                    <div class="page-left">
+                        <div class="page-content" id="page-left-content">
+                            <!-- Contenido de la página izquierda -->
+                        </div>
+                        <div class="page-number page-number-left"></div>
+                    </div>
+
+                    <!-- Página derecha -->
+                    <div class="page-right">
+                        <div class="page-content" id="page-right-content">
+                            <!-- Contenido de la página derecha -->
+                        </div>
+                        <div class="page-number page-number-right"></div>
+                    </div>
+                </div>
+
+                <!-- Tooltip para mostrar anotaciones -->
+                <div class="tooltip" id="tooltip">
+                    <div class="tooltip-content">
+                        <h4 class="tooltip-title"></h4>
+                        <p class="tooltip-text"></p>
+                        <div class="tooltip-references"></div>
+                    </div>
+                </div>
+
+                <!-- Footer -->
+                <footer class="footer">
+                    <p>Proyecto en desarrollo • Versión 1.0 • Comentarios exegéticos</p>
+                </footer>
+            </div>
+        </div>
+    </div>    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
